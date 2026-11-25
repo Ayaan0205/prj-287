@@ -1,0 +1,1205 @@
+{
+  "schema_version": "1.0",
+  "run_id": "demo-small-low-learned-s7-6d2f030b",
+  "timestamp_utc": "2026-11-23T16:18:14.493696+00:00",
+  "instance_id": "demo-small",
+  "seed": 7,
+  "scenario": "low",
+  "method": "learned_alns_cp_sat",
+  "status": "COMPLETED",
+  "failure_reason": null,
+  "solution_claim": "best_feasible_found",
+  "feasibility": {
+    "valid": true,
+    "checked_constraints": [
+      "asset_continuity",
+      "time_feasibility",
+      "demand_allocation",
+      "physical_routing",
+      "resource_exclusivity",
+      "terminal_loading_capacity"
+    ],
+    "violations": []
+  },
+  "initial_cost": 5155.0,
+  "best_cost": 3839.0,
+  "improvement_pct": 25.5286,
+  "improvement_note": "Computed on identical instance, scenario, and shared objective function.",
+  "initial_objective_components": {
+    "unserved": 4000.0,
+    "lateness": 240.0,
+    "empty": 810.0,
+    "detention": 105.0
+  },
+  "objective_components": {
+    "unserved": 2000.0,
+    "lateness": 600.0,
+    "empty": 1134.0,
+    "detention": 105.0
+  },
+  "initial_metrics": {
+    "demands_served": 12,
+    "total_demands": 16,
+    "empty_movement": 45.0,
+    "total_lateness_hours": 6.0,
+    "total_detention_hours": 21.0
+  },
+  "metrics": {
+    "demands_served": 14,
+    "total_demands": 16,
+    "empty_movement": 63.0,
+    "total_lateness_hours": 15.0,
+    "total_detention_hours": 21.0
+  },
+  "schedule": [
+    {
+      "rake_id": "R01",
+      "operations": [
+        {
+          "rake_id": "R01",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-B",
+          "destination": "STN-C",
+          "start_hour": 0,
+          "end_hour": 3,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R01",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-D",
+          "start_hour": 3,
+          "end_hour": 6,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R01",
+          "kind": "WAIT",
+          "origin": "STN-D",
+          "destination": "STN-D",
+          "start_hour": 6,
+          "end_hour": 9,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R01",
+          "kind": "LOAD",
+          "origin": "STN-D",
+          "destination": "STN-D",
+          "start_hour": 9,
+          "end_hour": 12,
+          "demand_id": "D03"
+        },
+        {
+          "rake_id": "R01",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-D",
+          "destination": "STN-C",
+          "start_hour": 12,
+          "end_hour": 15,
+          "demand_id": "D03"
+        },
+        {
+          "rake_id": "R01",
+          "kind": "UNLOAD",
+          "origin": "STN-C",
+          "destination": "STN-C",
+          "start_hour": 15,
+          "end_hour": 18,
+          "demand_id": "D03"
+        },
+        {
+          "rake_id": "R01",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-A",
+          "start_hour": 18,
+          "end_hour": 21,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R01",
+          "kind": "LOAD",
+          "origin": "STN-A",
+          "destination": "STN-A",
+          "start_hour": 21,
+          "end_hour": 24,
+          "demand_id": "D16"
+        },
+        {
+          "rake_id": "R01",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-A",
+          "destination": "STN-C",
+          "start_hour": 24,
+          "end_hour": 27,
+          "demand_id": "D16"
+        },
+        {
+          "rake_id": "R01",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-E",
+          "start_hour": 27,
+          "end_hour": 30,
+          "demand_id": "D16"
+        },
+        {
+          "rake_id": "R01",
+          "kind": "UNLOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 30,
+          "end_hour": 33,
+          "demand_id": "D16"
+        }
+      ]
+    },
+    {
+      "rake_id": "R02",
+      "operations": [
+        {
+          "rake_id": "R02",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-D",
+          "destination": "STN-E",
+          "start_hour": 0,
+          "end_hour": 3,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R02",
+          "kind": "WAIT",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 3,
+          "end_hour": 6,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R02",
+          "kind": "LOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 6,
+          "end_hour": 9,
+          "demand_id": "D05"
+        },
+        {
+          "rake_id": "R02",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-I",
+          "start_hour": 9,
+          "end_hour": 15,
+          "demand_id": "D05"
+        },
+        {
+          "rake_id": "R02",
+          "kind": "UNLOAD",
+          "origin": "STN-I",
+          "destination": "STN-I",
+          "start_hour": 15,
+          "end_hour": 18,
+          "demand_id": "D05"
+        },
+        {
+          "rake_id": "R02",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-I",
+          "destination": "STN-E",
+          "start_hour": 18,
+          "end_hour": 24,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R02",
+          "kind": "LOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 24,
+          "end_hour": 27,
+          "demand_id": "D11"
+        },
+        {
+          "rake_id": "R02",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-F",
+          "start_hour": 27,
+          "end_hour": 30,
+          "demand_id": "D11"
+        },
+        {
+          "rake_id": "R02",
+          "kind": "UNLOAD",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 30,
+          "end_hour": 33,
+          "demand_id": "D11"
+        }
+      ]
+    },
+    {
+      "rake_id": "R03",
+      "operations": [
+        {
+          "rake_id": "R03",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-F",
+          "start_hour": 0,
+          "end_hour": 3,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOAD",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 3,
+          "end_hour": 6,
+          "demand_id": "D18"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-F",
+          "destination": "STN-E",
+          "start_hour": 6,
+          "end_hour": 9,
+          "demand_id": "D18"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "UNLOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 9,
+          "end_hour": 12,
+          "demand_id": "D18"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 12,
+          "end_hour": 15,
+          "demand_id": "D02"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-C",
+          "start_hour": 15,
+          "end_hour": 18,
+          "demand_id": "D02"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "UNLOAD",
+          "origin": "STN-C",
+          "destination": "STN-C",
+          "start_hour": 18,
+          "end_hour": 21,
+          "demand_id": "D02"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOAD",
+          "origin": "STN-C",
+          "destination": "STN-C",
+          "start_hour": 21,
+          "end_hour": 24,
+          "demand_id": "D15"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-D",
+          "start_hour": 24,
+          "end_hour": 27,
+          "demand_id": "D15"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-D",
+          "destination": "STN-G",
+          "start_hour": 27,
+          "end_hour": 30,
+          "demand_id": "D15"
+        },
+        {
+          "rake_id": "R03",
+          "kind": "UNLOAD",
+          "origin": "STN-G",
+          "destination": "STN-G",
+          "start_hour": 30,
+          "end_hour": 33,
+          "demand_id": "D15"
+        }
+      ]
+    },
+    {
+      "rake_id": "R04",
+      "operations": [
+        {
+          "rake_id": "R04",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-H",
+          "destination": "STN-G",
+          "start_hour": 0,
+          "end_hour": 3,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R04",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-G",
+          "destination": "STN-D",
+          "start_hour": 3,
+          "end_hour": 6,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R04",
+          "kind": "WAIT",
+          "origin": "STN-D",
+          "destination": "STN-D",
+          "start_hour": 6,
+          "end_hour": 12,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R04",
+          "kind": "LOAD",
+          "origin": "STN-D",
+          "destination": "STN-D",
+          "start_hour": 12,
+          "end_hour": 15,
+          "demand_id": "D09"
+        },
+        {
+          "rake_id": "R04",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-D",
+          "destination": "STN-E",
+          "start_hour": 15,
+          "end_hour": 18,
+          "demand_id": "D09"
+        },
+        {
+          "rake_id": "R04",
+          "kind": "UNLOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 18,
+          "end_hour": 21,
+          "demand_id": "D09"
+        },
+        {
+          "rake_id": "R04",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-C",
+          "start_hour": 21,
+          "end_hour": 24,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R04",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-B",
+          "start_hour": 24,
+          "end_hour": 27,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R04",
+          "kind": "LOAD",
+          "origin": "STN-B",
+          "destination": "STN-B",
+          "start_hour": 27,
+          "end_hour": 30,
+          "demand_id": "D01"
+        },
+        {
+          "rake_id": "R04",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-B",
+          "destination": "STN-C",
+          "start_hour": 30,
+          "end_hour": 33,
+          "demand_id": "D01"
+        },
+        {
+          "rake_id": "R04",
+          "kind": "UNLOAD",
+          "origin": "STN-C",
+          "destination": "STN-C",
+          "start_hour": 33,
+          "end_hour": 36,
+          "demand_id": "D01"
+        }
+      ]
+    },
+    {
+      "rake_id": "R05",
+      "operations": [
+        {
+          "rake_id": "R05",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-I",
+          "destination": "STN-F",
+          "start_hour": 0,
+          "end_hour": 6,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R05",
+          "kind": "WAIT",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 6,
+          "end_hour": 9,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R05",
+          "kind": "LOAD",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 9,
+          "end_hour": 12,
+          "demand_id": "D10"
+        },
+        {
+          "rake_id": "R05",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-F",
+          "destination": "STN-I",
+          "start_hour": 12,
+          "end_hour": 18,
+          "demand_id": "D10"
+        },
+        {
+          "rake_id": "R05",
+          "kind": "UNLOAD",
+          "origin": "STN-I",
+          "destination": "STN-I",
+          "start_hour": 18,
+          "end_hour": 21,
+          "demand_id": "D10"
+        },
+        {
+          "rake_id": "R05",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-I",
+          "destination": "STN-E",
+          "start_hour": 21,
+          "end_hour": 27,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R05",
+          "kind": "LOAD",
+          "origin": "STN-E",
+          "destination": "STN-E",
+          "start_hour": 27,
+          "end_hour": 30,
+          "demand_id": "D08"
+        },
+        {
+          "rake_id": "R05",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-F",
+          "start_hour": 30,
+          "end_hour": 33,
+          "demand_id": "D08"
+        },
+        {
+          "rake_id": "R05",
+          "kind": "UNLOAD",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 33,
+          "end_hour": 36,
+          "demand_id": "D08"
+        }
+      ]
+    },
+    {
+      "rake_id": "R06",
+      "operations": [
+        {
+          "rake_id": "R06",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-B",
+          "destination": "STN-F",
+          "start_hour": 3,
+          "end_hour": 9,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R06",
+          "kind": "WAIT",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 9,
+          "end_hour": 15,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R06",
+          "kind": "LOAD",
+          "origin": "STN-F",
+          "destination": "STN-F",
+          "start_hour": 15,
+          "end_hour": 18,
+          "demand_id": "D06"
+        },
+        {
+          "rake_id": "R06",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-F",
+          "destination": "STN-C",
+          "start_hour": 18,
+          "end_hour": 21,
+          "demand_id": "D06"
+        },
+        {
+          "rake_id": "R06",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-D",
+          "start_hour": 21,
+          "end_hour": 24,
+          "demand_id": "D06"
+        },
+        {
+          "rake_id": "R06",
+          "kind": "UNLOAD",
+          "origin": "STN-D",
+          "destination": "STN-D",
+          "start_hour": 24,
+          "end_hour": 27,
+          "demand_id": "D06"
+        }
+      ]
+    },
+    {
+      "rake_id": "R07",
+      "operations": [
+        {
+          "rake_id": "R07",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-E",
+          "destination": "STN-C",
+          "start_hour": 0,
+          "end_hour": 3,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R07",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-A",
+          "start_hour": 3,
+          "end_hour": 6,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R07",
+          "kind": "LOAD",
+          "origin": "STN-A",
+          "destination": "STN-A",
+          "start_hour": 6,
+          "end_hour": 9,
+          "demand_id": "D07"
+        },
+        {
+          "rake_id": "R07",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-A",
+          "destination": "STN-D",
+          "start_hour": 9,
+          "end_hour": 15,
+          "demand_id": "D07"
+        },
+        {
+          "rake_id": "R07",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-D",
+          "destination": "STN-G",
+          "start_hour": 15,
+          "end_hour": 18,
+          "demand_id": "D07"
+        },
+        {
+          "rake_id": "R07",
+          "kind": "UNLOAD",
+          "origin": "STN-G",
+          "destination": "STN-G",
+          "start_hour": 18,
+          "end_hour": 21,
+          "demand_id": "D07"
+        },
+        {
+          "rake_id": "R07",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-G",
+          "destination": "STN-D",
+          "start_hour": 21,
+          "end_hour": 24,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R07",
+          "kind": "EMPTY_MOVE",
+          "origin": "STN-D",
+          "destination": "STN-C",
+          "start_hour": 24,
+          "end_hour": 27,
+          "demand_id": null
+        },
+        {
+          "rake_id": "R07",
+          "kind": "LOAD",
+          "origin": "STN-C",
+          "destination": "STN-C",
+          "start_hour": 27,
+          "end_hour": 30,
+          "demand_id": "D13"
+        },
+        {
+          "rake_id": "R07",
+          "kind": "LOADED_MOVE",
+          "origin": "STN-C",
+          "destination": "STN-D",
+          "start_hour": 30,
+          "end_hour": 33,
+          "demand_id": "D13"
+        },
+        {
+          "rake_id": "R07",
+          "kind": "UNLOAD",
+          "origin": "STN-D",
+          "destination": "STN-D",
+          "start_hour": 33,
+          "end_hour": 36,
+          "demand_id": "D13"
+        }
+      ]
+    }
+  ],
+  "unserved_demands": [
+    {
+      "demand_id": "D12",
+      "origin": "STN-A",
+      "destination": "STN-C",
+      "quantity": 1,
+      "release_hour": 24,
+      "due_hour": 36,
+      "commodity_class": "BULK",
+      "reason": "unallocated_within_constraints_or_budget"
+    },
+    {
+      "demand_id": "D14",
+      "origin": "STN-F",
+      "destination": "STN-C",
+      "quantity": 1,
+      "release_hour": 24,
+      "due_hour": 36,
+      "commodity_class": "CONTAINER",
+      "reason": "unallocated_within_constraints_or_budget"
+    }
+  ],
+  "forecast_summary": {
+    "scenario": "low",
+    "optimization_label": "scenario_conditioned_low_p10",
+    "p10_total_demands": 16.99,
+    "p50_total_demands": 18.91,
+    "p90_total_demands": 21.64,
+    "units": "rake-equivalent freight requests over 36h horizon",
+    "heldout_pinball_loss": {
+      "p10": 0.2653,
+      "p50": 0.8035,
+      "p90": 0.369
+    },
+    "heldout_interval_coverage_p10_p90": 0.9167,
+    "train_periods": 92,
+    "val_periods": 24,
+    "synthetic_limitation_note": "Forecast quantiles are fitted on synthetic historical demand with declared seasonal/trend patterns and stochastic noise using a strict chronological train/validation split.",
+    "scenario_demand_multiplier": 0.8985,
+    "scenario_demands_count": 16
+  },
+  "learned_selector_info": {
+    "active": true,
+    "model_version": "contextual_logreg_v1.0",
+    "model_type": "sklearn_standardscaler_logistic_regression_contextual_selector",
+    "validated": true,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "heldout_roc_auc": 0.8378,
+    "heldout_accuracy": 0.5238,
+    "n_train_rows": 280,
+    "n_test_rows": 105,
+    "train_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "test_seeds": [
+      201,
+      202,
+      203
+    ]
+  },
+  "instance_summary": {
+    "instance_id": "demo-small",
+    "horizon_hours": 36,
+    "time_bucket_hours": 3,
+    "num_stations": 9,
+    "num_sections": 16,
+    "num_rakes": 7,
+    "num_demands": 16,
+    "discretization_note": "All travel, loading, unloading, release, and due times are discretized to multiples of time_bucket_hours (3h default) to preserve exact arc consistency.",
+    "assumptions": [
+      "Synthetic railway network, demands, and experimental penalty weights (not Indian Railways operational data).",
+      "Hard constraints modelled and independently verified: asset continuity, time feasibility, demand allocation & commodity compatibility, directed physical routing, rake exclusivity, terminal loading/unloading capacity, and frozen-operation preservation during local repair.",
+      "Out of scope for MVP: crew rostering, locomotive assignment, signalling headways, rake maintenance windows, and rake formation splitting."
+    ],
+    "stations": [
+      {
+        "station_id": "STN-A",
+        "name": "Coal Basin Terminal",
+        "role": "origin_terminal",
+        "loading_capacity": 2,
+        "x": 10.0,
+        "y": 22.0
+      },
+      {
+        "station_id": "STN-B",
+        "name": "Iron Ore Siding",
+        "role": "origin_terminal",
+        "loading_capacity": 2,
+        "x": 12.0,
+        "y": 74.0
+      },
+      {
+        "station_id": "STN-C",
+        "name": "West Junction",
+        "role": "hub",
+        "loading_capacity": 2,
+        "x": 32.0,
+        "y": 46.0
+      },
+      {
+        "station_id": "STN-D",
+        "name": "North Steel Hub",
+        "role": "hub",
+        "loading_capacity": 2,
+        "x": 48.0,
+        "y": 18.0
+      },
+      {
+        "station_id": "STN-E",
+        "name": "Central Freight Yard",
+        "role": "hub",
+        "loading_capacity": 2,
+        "x": 54.0,
+        "y": 52.0
+      },
+      {
+        "station_id": "STN-F",
+        "name": "South Logistics Park",
+        "role": "hub",
+        "loading_capacity": 2,
+        "x": 46.0,
+        "y": 82.0
+      },
+      {
+        "station_id": "STN-G",
+        "name": "East Industrial Hub",
+        "role": "hub",
+        "loading_capacity": 2,
+        "x": 74.0,
+        "y": 36.0
+      },
+      {
+        "station_id": "STN-H",
+        "name": "Coastal Port North",
+        "role": "destination_terminal",
+        "loading_capacity": 2,
+        "x": 90.0,
+        "y": 22.0
+      },
+      {
+        "station_id": "STN-I",
+        "name": "Coastal Port South",
+        "role": "destination_terminal",
+        "loading_capacity": 2,
+        "x": 88.0,
+        "y": 74.0
+      }
+    ],
+    "sections": [
+      {
+        "section_id": "SEC-01",
+        "from_station": "STN-A",
+        "to_station": "STN-C",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 130.0
+      },
+      {
+        "section_id": "SEC-02",
+        "from_station": "STN-B",
+        "to_station": "STN-C",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 140.0
+      },
+      {
+        "section_id": "SEC-03",
+        "from_station": "STN-A",
+        "to_station": "STN-D",
+        "travel_hours": 6,
+        "bidirectional": true,
+        "distance_km": 260.0
+      },
+      {
+        "section_id": "SEC-04",
+        "from_station": "STN-C",
+        "to_station": "STN-D",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 125.0
+      },
+      {
+        "section_id": "SEC-05",
+        "from_station": "STN-C",
+        "to_station": "STN-E",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 135.0
+      },
+      {
+        "section_id": "SEC-06",
+        "from_station": "STN-C",
+        "to_station": "STN-F",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 145.0
+      },
+      {
+        "section_id": "SEC-07",
+        "from_station": "STN-B",
+        "to_station": "STN-F",
+        "travel_hours": 6,
+        "bidirectional": true,
+        "distance_km": 250.0
+      },
+      {
+        "section_id": "SEC-08",
+        "from_station": "STN-D",
+        "to_station": "STN-E",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 120.0
+      },
+      {
+        "section_id": "SEC-09",
+        "from_station": "STN-E",
+        "to_station": "STN-F",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 115.0
+      },
+      {
+        "section_id": "SEC-10",
+        "from_station": "STN-D",
+        "to_station": "STN-G",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 150.0
+      },
+      {
+        "section_id": "SEC-11",
+        "from_station": "STN-E",
+        "to_station": "STN-G",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 130.0
+      },
+      {
+        "section_id": "SEC-12",
+        "from_station": "STN-E",
+        "to_station": "STN-I",
+        "travel_hours": 6,
+        "bidirectional": true,
+        "distance_km": 270.0
+      },
+      {
+        "section_id": "SEC-13",
+        "from_station": "STN-F",
+        "to_station": "STN-I",
+        "travel_hours": 6,
+        "bidirectional": true,
+        "distance_km": 265.0
+      },
+      {
+        "section_id": "SEC-14",
+        "from_station": "STN-G",
+        "to_station": "STN-H",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 110.0
+      },
+      {
+        "section_id": "SEC-15",
+        "from_station": "STN-G",
+        "to_station": "STN-I",
+        "travel_hours": 3,
+        "bidirectional": true,
+        "distance_km": 140.0
+      },
+      {
+        "section_id": "SEC-16",
+        "from_station": "STN-H",
+        "to_station": "STN-I",
+        "travel_hours": 6,
+        "bidirectional": true,
+        "distance_km": 240.0
+      }
+    ],
+    "rakes": [
+      {
+        "rake_id": "R01",
+        "initial_station": "STN-B",
+        "available_from_hour": 0,
+        "commodity_class": "BULK",
+        "capacity_units": 1
+      },
+      {
+        "rake_id": "R02",
+        "initial_station": "STN-D",
+        "available_from_hour": 0,
+        "commodity_class": "BULK",
+        "capacity_units": 1
+      },
+      {
+        "rake_id": "R03",
+        "initial_station": "STN-E",
+        "available_from_hour": 0,
+        "commodity_class": "BULK",
+        "capacity_units": 1
+      },
+      {
+        "rake_id": "R04",
+        "initial_station": "STN-H",
+        "available_from_hour": 0,
+        "commodity_class": "BULK",
+        "capacity_units": 1
+      },
+      {
+        "rake_id": "R05",
+        "initial_station": "STN-I",
+        "available_from_hour": 0,
+        "commodity_class": "BULK",
+        "capacity_units": 1
+      },
+      {
+        "rake_id": "R06",
+        "initial_station": "STN-B",
+        "available_from_hour": 3,
+        "commodity_class": "CONTAINER",
+        "capacity_units": 1
+      },
+      {
+        "rake_id": "R07",
+        "initial_station": "STN-E",
+        "available_from_hour": 0,
+        "commodity_class": "CONTAINER",
+        "capacity_units": 1
+      }
+    ],
+    "demands": [
+      {
+        "demand_id": "D01",
+        "origin": "STN-B",
+        "destination": "STN-C",
+        "quantity": 1,
+        "release_hour": 24,
+        "due_hour": 36,
+        "priority": 2,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D02",
+        "origin": "STN-E",
+        "destination": "STN-C",
+        "quantity": 1,
+        "release_hour": 9,
+        "due_hour": 18,
+        "priority": 1,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D03",
+        "origin": "STN-D",
+        "destination": "STN-C",
+        "quantity": 1,
+        "release_hour": 9,
+        "due_hour": 18,
+        "priority": 1,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D05",
+        "origin": "STN-E",
+        "destination": "STN-I",
+        "quantity": 1,
+        "release_hour": 6,
+        "due_hour": 18,
+        "priority": 1,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D06",
+        "origin": "STN-F",
+        "destination": "STN-D",
+        "quantity": 1,
+        "release_hour": 15,
+        "due_hour": 27,
+        "priority": 1,
+        "commodity_class": "CONTAINER"
+      },
+      {
+        "demand_id": "D07",
+        "origin": "STN-A",
+        "destination": "STN-G",
+        "quantity": 1,
+        "release_hour": 0,
+        "due_hour": 18,
+        "priority": 1,
+        "commodity_class": "CONTAINER"
+      },
+      {
+        "demand_id": "D08",
+        "origin": "STN-E",
+        "destination": "STN-F",
+        "quantity": 1,
+        "release_hour": 15,
+        "due_hour": 30,
+        "priority": 1,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D09",
+        "origin": "STN-D",
+        "destination": "STN-E",
+        "quantity": 1,
+        "release_hour": 12,
+        "due_hour": 24,
+        "priority": 1,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D10",
+        "origin": "STN-F",
+        "destination": "STN-I",
+        "quantity": 1,
+        "release_hour": 9,
+        "due_hour": 21,
+        "priority": 1,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D11",
+        "origin": "STN-E",
+        "destination": "STN-F",
+        "quantity": 1,
+        "release_hour": 15,
+        "due_hour": 30,
+        "priority": 2,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D12",
+        "origin": "STN-A",
+        "destination": "STN-C",
+        "quantity": 1,
+        "release_hour": 24,
+        "due_hour": 36,
+        "priority": 2,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D13",
+        "origin": "STN-C",
+        "destination": "STN-D",
+        "quantity": 1,
+        "release_hour": 21,
+        "due_hour": 36,
+        "priority": 2,
+        "commodity_class": "CONTAINER"
+      },
+      {
+        "demand_id": "D14",
+        "origin": "STN-F",
+        "destination": "STN-C",
+        "quantity": 1,
+        "release_hour": 24,
+        "due_hour": 36,
+        "priority": 2,
+        "commodity_class": "CONTAINER"
+      },
+      {
+        "demand_id": "D15",
+        "origin": "STN-C",
+        "destination": "STN-G",
+        "quantity": 1,
+        "release_hour": 21,
+        "due_hour": 36,
+        "priority": 2,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D16",
+        "origin": "STN-A",
+        "destination": "STN-E",
+        "quantity": 1,
+        "release_hour": 21,
+        "due_hour": 33,
+        "priority": 2,
+        "commodity_class": "BULK"
+      },
+      {
+        "demand_id": "D18",
+        "origin": "STN-F",
+        "destination": "STN-E",
+        "quantity": 1,
+        "release_hour": 0,
+        "due_hour": 15,
+        "priority": 1,
+        "commodity_class": "BULK"
+      }
+    ]
+  },
+  "diagnostics_path": "runs/demo-small-low-learned-s7-6d2f030b/diagnostics.json",
+  "elapsed_ms": 1007.37
+}

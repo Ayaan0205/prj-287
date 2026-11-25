@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "disclaimer": "Experimental synthetic penalty weights for research demonstration only; NOT authentic Indian Railways tariffs or operational charges.",
+  "weights": {
+    "w_u": {
+      "value": 1000.0,
+      "units": "penalty points per unserved rake-equivalent demand unit",
+      "rationale": "Dominant service penalty so the solver cannot trivially lower cost by refusing feasible freight demands."
+    },
+    "w_l": {
+      "value": 40.0,
+      "units": "penalty points per rake-hour of lateness beyond demand due time",
+      "rationale": "Second priority: discourages late deliveries while still preferring delayed service over leaving demand unserved."
+    },
+    "w_e": {
+      "value": 18.0,
+      "units": "penalty points per empty repositioning rake-hour",
+      "rationale": "Encourages compact circulation and minimizes unnecessary empty rake movements."
+    },
+    "w_d": {
+      "value": 5.0,
+      "units": "penalty points per waiting/detention rake-hour",
+      "rationale": "Mild idle/detention penalty to prefer timely dispatch without forcing wasteful empty moves."
+    }
+  }
+}

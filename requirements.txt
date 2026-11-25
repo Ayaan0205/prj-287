@@ -1,0 +1,9 @@
+ortools>=9.8,<9.12
+numpy>=1.24,<2.1
+pandas>=2.0,<2.3
+scikit-learn>=1.3,<1.7
+fastapi>=0.110,<0.116
+uvicorn>=0.27,<0.35
+pydantic>=2.6,<3.0
+pytest>=8.0,<9.0
+httpx>=0.27,<0.29

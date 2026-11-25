@@ -1,0 +1,451 @@
+{
+  "schema_version": "1.0",
+  "run_id": "demo-small-base-learned-s42-44b08cb4",
+  "instance_id": "demo-small",
+  "seed": 42,
+  "scenario": "base",
+  "method": "learned_alns_cp_sat",
+  "objective_weights": {
+    "schema_version": "1.0",
+    "disclaimer": "Experimental synthetic penalty weights for research demonstration only; NOT authentic Indian Railways tariffs or operational charges.",
+    "weights": {
+      "w_u": {
+        "value": 1000.0,
+        "units": "penalty points per unserved rake-equivalent demand unit",
+        "rationale": "Dominant service penalty so the solver cannot trivially lower cost by refusing feasible freight demands."
+      },
+      "w_l": {
+        "value": 40.0,
+        "units": "penalty points per rake-hour of lateness beyond demand due time",
+        "rationale": "Second priority: discourages late deliveries while still preferring delayed service over leaving demand unserved."
+      },
+      "w_e": {
+        "value": 18.0,
+        "units": "penalty points per empty repositioning rake-hour",
+        "rationale": "Encourages compact circulation and minimizes unnecessary empty rake movements."
+      },
+      "w_d": {
+        "value": 5.0,
+        "units": "penalty points per waiting/detention rake-hour",
+        "rationale": "Mild idle/detention penalty to prefer timely dispatch without forcing wasteful empty moves."
+      }
+    }
+  },
+  "feasibility_report": {
+    "valid": true,
+    "checked_constraints": [
+      "asset_continuity",
+      "time_feasibility",
+      "demand_allocation",
+      "physical_routing",
+      "resource_exclusivity",
+      "terminal_loading_capacity"
+    ],
+    "violations": []
+  },
+  "operator_counts": {
+    "time_window": 5,
+    "random": 5,
+    "bottleneck_geographic": 2
+  },
+  "cpsat_status_counts": {
+    "OPTIMAL": 12
+  },
+  "infeasible_or_invalid_candidates": 0,
+  "accepted_candidates": 3,
+  "improvements_count": 3,
+  "total_cpsat_ms": 179.358,
+  "iterations": [
+    {
+      "iteration": 1,
+      "operator": "time_window",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D06",
+        "D09",
+        "D14"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 17.303,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 5323.0,
+      "incumbent_cost": 5323.0,
+      "best_cost": 5323.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 2,
+      "operator": "time_window",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D04",
+        "D07",
+        "D08",
+        "D13",
+        "D15",
+        "D16"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 15.608,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4960.0,
+      "incumbent_cost": 4960.0,
+      "best_cost": 4960.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 3,
+      "operator": "time_window",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D03",
+        "D04",
+        "D06",
+        "D11",
+        "D12",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.231,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4960.0,
+      "incumbent_cost": 4960.0,
+      "best_cost": 4960.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 4,
+      "operator": "random",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D04",
+        "D06",
+        "D10",
+        "D12",
+        "D13",
+        "D14"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.309,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4960.0,
+      "incumbent_cost": 4960.0,
+      "best_cost": 4960.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 5,
+      "operator": "bottleneck_geographic",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D01",
+        "D04",
+        "D05",
+        "D07",
+        "D13",
+        "D16"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 18.474,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4960.0,
+      "incumbent_cost": 4960.0,
+      "best_cost": 4960.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 6,
+      "operator": "time_window",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D10",
+        "D11",
+        "D13",
+        "D15",
+        "D16"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 8.998,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4960.0,
+      "incumbent_cost": 4960.0,
+      "best_cost": 4960.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 7,
+      "operator": "time_window",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D04",
+        "D07",
+        "D11",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 15.566,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4894.0,
+      "incumbent_cost": 4894.0,
+      "best_cost": 4894.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 8,
+      "operator": "random",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D03",
+        "D04",
+        "D06",
+        "D09",
+        "D12",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.083,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4894.0,
+      "incumbent_cost": 4894.0,
+      "best_cost": 4894.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 9,
+      "operator": "random",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D08",
+        "D11",
+        "D13",
+        "D14",
+        "D15",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.572,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4894.0,
+      "incumbent_cost": 4894.0,
+      "best_cost": 4894.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 10,
+      "operator": "random",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D05",
+        "D11",
+        "D13",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 12.506,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4894.0,
+      "incumbent_cost": 4894.0,
+      "best_cost": 4894.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 11,
+      "operator": "random",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D03",
+        "D05",
+        "D13",
+        "D15",
+        "D16",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 16.583,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4894.0,
+      "incumbent_cost": 4894.0,
+      "best_cost": 4894.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 12,
+      "operator": "bottleneck_geographic",
+      "selector_mode": "learned_contextual_sklearn",
+      "destroyed_demands": [
+        "D01",
+        "D04",
+        "D05",
+        "D07",
+        "D13",
+        "D16"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 20.125,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 4894.0,
+      "incumbent_cost": 4894.0,
+      "best_cost": 4894.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    }
+  ],
+  "logs": [
+    "Initial feasible schedule validated: cost=5362.00, served=14/18.",
+    "Iter 1 [time_window]: new best feasible cost=5323.00 (served=14/18, CP-SAT=OPTIMAL 17.3ms).",
+    "Iter 2 [time_window]: new best feasible cost=4960.00 (served=14/18, CP-SAT=OPTIMAL 15.6ms).",
+    "Iter 7 [time_window]: new best feasible cost=4894.00 (served=14/18, CP-SAT=OPTIMAL 15.6ms)."
+  ],
+  "learned_selector_info": {
+    "active": true,
+    "model_version": "contextual_logreg_v1.0",
+    "model_type": "sklearn_standardscaler_logistic_regression_contextual_selector",
+    "validated": true,
+    "fallback_used": false,
+    "fallback_reason": null,
+    "heldout_roc_auc": 0.8378,
+    "heldout_accuracy": 0.5238,
+    "n_train_rows": 280,
+    "n_test_rows": 105,
+    "train_seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "test_seeds": [
+      201,
+      202,
+      203
+    ]
+  }
+}

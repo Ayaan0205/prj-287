@@ -1,0 +1,47 @@
+{
+  "model_version": "contextual_logreg_v1.0",
+  "model_type": "sklearn_standardscaler_logistic_regression_contextual_selector",
+  "not_gnn_or_rl_note": "Ordinary scikit-learn tabular contextual classifier over pre-decision solver state features; not a GNN or reinforcement-learning agent.",
+  "split_protocol": "strict_instance_seed_split",
+  "train_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108
+  ],
+  "test_seeds": [
+    201,
+    202,
+    203
+  ],
+  "n_train_rows": 280,
+  "n_test_rows": 105,
+  "positive_rate_train": 0.1393,
+  "positive_rate_test": 0.1238,
+  "feature_columns": [
+    "unserved_ratio",
+    "lateness_cost_share",
+    "empty_cost_share",
+    "detention_cost_share",
+    "max_terminal_congestion",
+    "empty_op_ratio",
+    "progress_ratio",
+    "stagnation_ratio",
+    "scenario_multiplier",
+    "demand_to_rake_ratio"
+  ],
+  "operators": [
+    "random",
+    "time_window",
+    "bottleneck_geographic"
+  ],
+  "validated": true,
+  "fallback_reason": null,
+  "heldout_accuracy": 0.5238,
+  "majority_baseline_accuracy": 0.8762,
+  "heldout_roc_auc": 0.8378
+}

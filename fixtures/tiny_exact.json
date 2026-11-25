@@ -1,0 +1,139 @@
+{
+  "instance_id": "tiny-exact",
+  "seed": 1,
+  "horizon_hours": 24,
+  "time_bucket_hours": 3,
+  "load_hours": 3,
+  "unload_hours": 3,
+  "enforce_terminal_capacity": true,
+  "discretization_note": "All travel, loading, unloading, release, and due times are discretized to multiples of time_bucket_hours (3h default) to preserve exact arc consistency.",
+  "assumptions": [
+    "Synthetic railway network, demands, and experimental penalty weights (not Indian Railways operational data).",
+    "Hard constraints modelled and independently verified: asset continuity, time feasibility, demand allocation & commodity compatibility, directed physical routing, rake exclusivity, terminal loading/unloading capacity, and frozen-operation preservation during local repair.",
+    "Out of scope for MVP: crew rostering, locomotive assignment, signalling headways, rake maintenance windows, and rake formation splitting."
+  ],
+  "stations": [
+    {
+      "station_id": "S1",
+      "name": "North Mine",
+      "role": "origin_terminal",
+      "loading_capacity": 2,
+      "x": 15.0,
+      "y": 25.0
+    },
+    {
+      "station_id": "S2",
+      "name": "Central Yard",
+      "role": "hub",
+      "loading_capacity": 2,
+      "x": 50.0,
+      "y": 35.0
+    },
+    {
+      "station_id": "S3",
+      "name": "West Depot",
+      "role": "origin_terminal",
+      "loading_capacity": 2,
+      "x": 20.0,
+      "y": 75.0
+    },
+    {
+      "station_id": "S4",
+      "name": "East Port",
+      "role": "destination_terminal",
+      "loading_capacity": 2,
+      "x": 85.0,
+      "y": 55.0
+    }
+  ],
+  "sections": [
+    {
+      "section_id": "E1",
+      "from_station": "S1",
+      "to_station": "S2",
+      "travel_hours": 3,
+      "bidirectional": true,
+      "distance_km": 120.0
+    },
+    {
+      "section_id": "E2",
+      "from_station": "S2",
+      "to_station": "S4",
+      "travel_hours": 3,
+      "bidirectional": true,
+      "distance_km": 140.0
+    },
+    {
+      "section_id": "E3",
+      "from_station": "S3",
+      "to_station": "S4",
+      "travel_hours": 3,
+      "bidirectional": true,
+      "distance_km": 130.0
+    },
+    {
+      "section_id": "E4",
+      "from_station": "S2",
+      "to_station": "S3",
+      "travel_hours": 3,
+      "bidirectional": true,
+      "distance_km": 110.0
+    },
+    {
+      "section_id": "E5",
+      "from_station": "S1",
+      "to_station": "S3",
+      "travel_hours": 6,
+      "bidirectional": true,
+      "distance_km": 220.0
+    }
+  ],
+  "rakes": [
+    {
+      "rake_id": "R1",
+      "initial_station": "S1",
+      "available_from_hour": 0,
+      "commodity_class": "BULK",
+      "capacity_units": 1
+    },
+    {
+      "rake_id": "R2",
+      "initial_station": "S3",
+      "available_from_hour": 0,
+      "commodity_class": "BULK",
+      "capacity_units": 1
+    }
+  ],
+  "demands": [
+    {
+      "demand_id": "D1",
+      "origin": "S1",
+      "destination": "S2",
+      "quantity": 1,
+      "release_hour": 0,
+      "due_hour": 12,
+      "priority": 2,
+      "commodity_class": "BULK"
+    },
+    {
+      "demand_id": "D2",
+      "origin": "S3",
+      "destination": "S4",
+      "quantity": 1,
+      "release_hour": 0,
+      "due_hour": 12,
+      "priority": 2,
+      "commodity_class": "BULK"
+    },
+    {
+      "demand_id": "D3",
+      "origin": "S2",
+      "destination": "S4",
+      "quantity": 1,
+      "release_hour": 9,
+      "due_hour": 24,
+      "priority": 1,
+      "commodity_class": "BULK"
+    }
+  ]
+}

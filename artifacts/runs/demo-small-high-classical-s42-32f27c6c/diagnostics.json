@@ -1,0 +1,1618 @@
+{
+  "schema_version": "1.0",
+  "run_id": "demo-small-high-classical-s42-32f27c6c",
+  "instance_id": "demo-small",
+  "seed": 42,
+  "scenario": "high",
+  "method": "classical_alns_cp_sat",
+  "objective_weights": {
+    "schema_version": "1.0",
+    "disclaimer": "Experimental synthetic penalty weights for research demonstration only; NOT authentic Indian Railways tariffs or operational charges.",
+    "weights": {
+      "w_u": {
+        "value": 1000.0,
+        "units": "penalty points per unserved rake-equivalent demand unit",
+        "rationale": "Dominant service penalty so the solver cannot trivially lower cost by refusing feasible freight demands."
+      },
+      "w_l": {
+        "value": 40.0,
+        "units": "penalty points per rake-hour of lateness beyond demand due time",
+        "rationale": "Second priority: discourages late deliveries while still preferring delayed service over leaving demand unserved."
+      },
+      "w_e": {
+        "value": 18.0,
+        "units": "penalty points per empty repositioning rake-hour",
+        "rationale": "Encourages compact circulation and minimizes unnecessary empty rake movements."
+      },
+      "w_d": {
+        "value": 5.0,
+        "units": "penalty points per waiting/detention rake-hour",
+        "rationale": "Mild idle/detention penalty to prefer timely dispatch without forcing wasteful empty moves."
+      }
+    }
+  },
+  "feasibility_report": {
+    "valid": true,
+    "checked_constraints": [
+      "asset_continuity",
+      "time_feasibility",
+      "demand_allocation",
+      "physical_routing",
+      "resource_exclusivity",
+      "terminal_loading_capacity"
+    ],
+    "violations": []
+  },
+  "operator_counts": {
+    "time_window": 42,
+    "random": 4,
+    "bottleneck_geographic": 4
+  },
+  "cpsat_status_counts": {
+    "OPTIMAL": 50
+  },
+  "infeasible_or_invalid_candidates": 0,
+  "accepted_candidates": 12,
+  "improvements_count": 12,
+  "total_cpsat_ms": 944.608,
+  "iterations": [
+    {
+      "iteration": 1,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D09",
+        "D12",
+        "D14",
+        "D18",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 24.087,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 9268.0,
+      "incumbent_cost": 9268.0,
+      "best_cost": 9268.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 2,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D09",
+        "D12",
+        "D14",
+        "D18",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 22.962,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 9268.0,
+      "incumbent_cost": 9268.0,
+      "best_cost": 9268.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 3,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D08",
+        "D10",
+        "D12",
+        "D16",
+        "D18",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 18.22,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 9094.0,
+      "incumbent_cost": 9094.0,
+      "best_cost": 9094.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 4,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D04",
+        "D06",
+        "D13",
+        "D17",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.103,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8644.0,
+      "incumbent_cost": 8644.0,
+      "best_cost": 8644.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 5,
+      "operator": "random",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D04",
+        "D05",
+        "D08",
+        "D10",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 20.734,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8644.0,
+      "incumbent_cost": 8644.0,
+      "best_cost": 8644.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 6,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D05",
+        "D06",
+        "D14",
+        "D16",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 20.583,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8644.0,
+      "incumbent_cost": 8644.0,
+      "best_cost": 8644.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 7,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D04",
+        "D06",
+        "D08",
+        "D11",
+        "D13",
+        "D15",
+        "D17"
+      ],
+      "editable_rakes": [
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 18.078,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8362.0,
+      "incumbent_cost": 8362.0,
+      "best_cost": 8362.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 8,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D07",
+        "D15",
+        "D16",
+        "D17",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 19.948,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8308.0,
+      "incumbent_cost": 8308.0,
+      "best_cost": 8308.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 9,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D02",
+        "D10",
+        "D11",
+        "D12",
+        "D14",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 11.501,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8293.0,
+      "incumbent_cost": 8293.0,
+      "best_cost": 8293.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 10,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D06",
+        "D09",
+        "D11",
+        "D15",
+        "D16",
+        "D17"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 18.96,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8278.0,
+      "incumbent_cost": 8278.0,
+      "best_cost": 8278.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 11,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D07",
+        "D11",
+        "D13",
+        "D17",
+        "D18",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.127,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8278.0,
+      "incumbent_cost": 8278.0,
+      "best_cost": 8278.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 12,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D04",
+        "D10",
+        "D15",
+        "D17",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 19.43,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 8278.0,
+      "incumbent_cost": 8278.0,
+      "best_cost": 8278.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 13,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D06",
+        "D07",
+        "D11",
+        "D12",
+        "D16",
+        "D17",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 11.388,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7879.0,
+      "incumbent_cost": 7879.0,
+      "best_cost": 7879.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 14,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D04",
+        "D13",
+        "D16",
+        "D17",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 19.435,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7879.0,
+      "incumbent_cost": 7879.0,
+      "best_cost": 7879.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 15,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D06",
+        "D09",
+        "D14",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 19.843,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7879.0,
+      "incumbent_cost": 7879.0,
+      "best_cost": 7879.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 16,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D09",
+        "D11",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 36.451,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7879.0,
+      "incumbent_cost": 7879.0,
+      "best_cost": 7879.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 17,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D08",
+        "D11",
+        "D16",
+        "D17",
+        "D18",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 17.923,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 18,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D05",
+        "D06",
+        "D08",
+        "D10",
+        "D11",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 15.919,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 19,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D04",
+        "D05",
+        "D06",
+        "D10",
+        "D12",
+        "D16",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 24.75,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 20,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D08",
+        "D10",
+        "D12",
+        "D16",
+        "D17",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.813,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 21,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D08",
+        "D09",
+        "D10",
+        "D12",
+        "D18",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 20.714,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 22,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D07",
+        "D08",
+        "D09",
+        "D11",
+        "D16",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 22.017,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 23,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D07",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D17",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 17.871,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 24,
+      "operator": "random",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D06",
+        "D07",
+        "D08",
+        "D12",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 11.082,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 25,
+      "operator": "bottleneck_geographic",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D02",
+        "D05",
+        "D08",
+        "D09",
+        "D12",
+        "D14"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.419,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 26,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D04",
+        "D07",
+        "D15",
+        "D17",
+        "D18",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 28.891,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 27,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D08",
+        "D09",
+        "D11",
+        "D16",
+        "D18",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 24.252,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 28,
+      "operator": "bottleneck_geographic",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D02",
+        "D05",
+        "D08",
+        "D09",
+        "D12",
+        "D14"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.277,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 29,
+      "operator": "bottleneck_geographic",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D02",
+        "D05",
+        "D08",
+        "D09",
+        "D12",
+        "D14"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.246,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 30,
+      "operator": "bottleneck_geographic",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D02",
+        "D05",
+        "D08",
+        "D09",
+        "D12",
+        "D14"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.68,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 31,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D08",
+        "D10",
+        "D12",
+        "D16",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.272,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 32,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D06",
+        "D09",
+        "D14",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 20.742,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 33,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D09",
+        "D11",
+        "D18",
+        "D19",
+        "D20"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 20.009,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 34,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D05",
+        "D08",
+        "D10",
+        "D12",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 11.351,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 35,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D11",
+        "D15",
+        "D16",
+        "D17",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.056,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7855.0,
+      "incumbent_cost": 7855.0,
+      "best_cost": 7855.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 36,
+      "operator": "random",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D07",
+        "D08",
+        "D12",
+        "D14",
+        "D15",
+        "D16"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.361,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7482.0,
+      "incumbent_cost": 7482.0,
+      "best_cost": 7482.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 37,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D08",
+        "D11",
+        "D12",
+        "D18",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.126,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7482.0,
+      "incumbent_cost": 7482.0,
+      "best_cost": 7482.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 38,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D08",
+        "D11",
+        "D15",
+        "D16",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 18.56,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7389.0,
+      "incumbent_cost": 7389.0,
+      "best_cost": 7389.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 39,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D03",
+        "D08",
+        "D11",
+        "D13",
+        "D16",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 15.739,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7389.0,
+      "incumbent_cost": 7389.0,
+      "best_cost": 7389.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 40,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D04",
+        "D06",
+        "D10",
+        "D18",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.938,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7389.0,
+      "incumbent_cost": 7389.0,
+      "best_cost": 7389.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 41,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D03",
+        "D04",
+        "D06",
+        "D10",
+        "D11",
+        "D12",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.879,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7389.0,
+      "incumbent_cost": 7389.0,
+      "best_cost": 7389.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 42,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D06",
+        "D09",
+        "D14",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.601,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": true,
+      "decision_reason": "accepted_new_best",
+      "improved_best": true
+    },
+    {
+      "iteration": 43,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D07",
+        "D09",
+        "D11",
+        "D12",
+        "D15",
+        "D16",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 18.312,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 44,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D07",
+        "D08",
+        "D11",
+        "D15",
+        "D16",
+        "D19"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 14.941,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 45,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D05",
+        "D06",
+        "D09",
+        "D14",
+        "D20",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 21.211,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 46,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D09",
+        "D11",
+        "D15",
+        "D16",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 24.342,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 47,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D01",
+        "D04",
+        "D09",
+        "D12",
+        "D18",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 19.933,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 48,
+      "operator": "random",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D06",
+        "D08",
+        "D10",
+        "D19",
+        "D21"
+      ],
+      "editable_rakes": [
+        "R02",
+        "R03",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 12.048,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 49,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D09",
+        "D10",
+        "D11",
+        "D12",
+        "D18"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 27.701,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    },
+    {
+      "iteration": 50,
+      "operator": "time_window",
+      "selector_mode": "classical_adaptive",
+      "destroyed_demands": [
+        "D02",
+        "D04",
+        "D07",
+        "D08",
+        "D11",
+        "D17"
+      ],
+      "editable_rakes": [
+        "R01",
+        "R03",
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "cpsat_status": "OPTIMAL",
+      "cpsat_ms": 13.782,
+      "candidate_valid": true,
+      "validation_violations": [],
+      "candidate_cost": 7350.0,
+      "incumbent_cost": 7350.0,
+      "best_cost": 7350.0,
+      "accepted": false,
+      "decision_reason": "rejected_no_change",
+      "improved_best": false
+    }
+  ],
+  "logs": [
+    "Initial feasible schedule validated: cost=9307.00, served=14/21.",
+    "Iter 1 [time_window]: new best feasible cost=9268.00 (served=14/21, CP-SAT=OPTIMAL 24.1ms).",
+    "Iter 3 [time_window]: new best feasible cost=9094.00 (served=14/21, CP-SAT=OPTIMAL 18.2ms).",
+    "Iter 4 [time_window]: new best feasible cost=8644.00 (served=14/21, CP-SAT=OPTIMAL 13.1ms).",
+    "Iter 7 [time_window]: new best feasible cost=8362.00 (served=14/21, CP-SAT=OPTIMAL 18.1ms).",
+    "Iter 8 [time_window]: new best feasible cost=8308.00 (served=14/21, CP-SAT=OPTIMAL 19.9ms).",
+    "Iter 9 [time_window]: new best feasible cost=8293.00 (served=14/21, CP-SAT=OPTIMAL 11.5ms).",
+    "Iter 10 [time_window]: new best feasible cost=8278.00 (served=14/21, CP-SAT=OPTIMAL 19.0ms).",
+    "Iter 13 [time_window]: new best feasible cost=7879.00 (served=14/21, CP-SAT=OPTIMAL 11.4ms).",
+    "Iter 17 [time_window]: new best feasible cost=7855.00 (served=14/21, CP-SAT=OPTIMAL 17.9ms).",
+    "Iter 36 [random]: new best feasible cost=7482.00 (served=15/21, CP-SAT=OPTIMAL 13.4ms).",
+    "Iter 38 [time_window]: new best feasible cost=7389.00 (served=15/21, CP-SAT=OPTIMAL 18.6ms).",
+    "Iter 42 [time_window]: new best feasible cost=7350.00 (served=15/21, CP-SAT=OPTIMAL 21.6ms)."
+  ],
+  "learned_selector_info": null
+}

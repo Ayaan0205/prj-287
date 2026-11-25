@@ -1,0 +1,9 @@
+{
+  "instance_id": "demo-small",
+  "seed": 42,
+  "scenario": "high",
+  "mode": "learned",
+  "iterations": 50,
+  "time_limit_s": 15.0,
+  "cpsat_time_limit_s": 1.5
+}
