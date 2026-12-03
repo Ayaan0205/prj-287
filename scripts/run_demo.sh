@@ -18,4 +18,4 @@ if [ ! -d "$ROOT_DIR/frontend/dist" ]; then
 fi
 
 echo "Starting PRJ-287 MVP server (API + UI) at http://127.0.0.1:8000 ..."
-exec "$ROOT_DIR/.venv/bin/uvicorn" prj287.api:app --host 127.0.0.1 --port 8000
+exec "$ROOT_DIR/.venv/Scripts/uvicorn.exe" prj287.api:app --host 127.0.0.1 --port 8000
